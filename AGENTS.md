@@ -139,7 +139,7 @@ a mismatch that does not name the cause.
 - **Builds:** `dist/dev` is `tsc` output — readable, with source maps and declaration maps into the TypeScript, which is why `src/` ships too. `dist/prod` is one minified esbuild bundle where `env.ts` is swapped for `env.prod.ts`, so error messages fall away and errors carry a code plus a docs URL. The `exports` map picks between them with the `development` condition. `dist/cli` is a third output: one esbuild bundle of `packages/cli` and `packages/check` with a hashbang, which `bin` points at, built by `scripts/build-cli.ts` and proven by `scripts/verify-cli.ts` — that script runs the **built** command, because `bin` ships the bundle and the package's tests do not touch it. `typescript` stays external to it: it is an optional peer dependency, resolved from the project being checked.
 - **Size budget:** `size-budget.json` holds brotli sizes per scenario; the build fails above them plus 2%. Re-record only for an intended change, and say why in the PR.
 - **Pin exact versions** (`--save-exact`). Adding a dependency to `packages/core` `dependencies` is forbidden (SPEC A4). Dev dependencies need a reason in the PR.
-- **GitHub Actions are pinned to full commit SHAs** with a `# vX.Y.Z` comment. Dependabot updates them. Never use a tag or branch ref, and never set `continue-on-error`.
+- **GitHub Actions are pinned to full commit SHAs** with a `# vX.Y.Z` comment, updated by hand to a release checked on GitHub (Dependabot is off). Never use a tag or branch ref, and never set `continue-on-error`.
 
 ## TypeScript
 
